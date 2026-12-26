@@ -105,4 +105,25 @@ bool Separability(Node* root) {
 	CollectWords(root, "", codewords);
 	set<string> code_set(codewords.begin(), codewords.end());
 	set<string> remainders = code_set;
+
+	int max_steps = static_cast<int>(codewords.size()) * 10 + 10;
+	for (int step = 0; step < max_steps && !remainders.empty(); ++step) {
+		set<string> next_remainders;
+		for (set<string>::iterator it = remainders.begin(); it != remainders.end(); ++it) {
+			string rem = *it;
+			for (size_t i = 0; i < codewords.size(); ++i) {
+				string word = codewords[i];
+				if (word.size() > rem.size() && word.compare(0, rem.size(), rem) == 0)
+					next_remainders.insert(word.substr(rem.size()));
+				if (rem.size() > word.size() && rem.compare(0, word.size(), word) == 0)
+					next_remainders.insert(rem.substr(word.size()));
+			}
+		}
+		remainders = next_remainders;
+		for (set<string>::iterator it = remainders.begin(); it != remainders.end(); ++it) {
+			if (code_set.count(*it)) return false;
+		}
+	}
+	return true;
+}
 }
