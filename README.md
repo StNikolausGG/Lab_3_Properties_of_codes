@@ -1,1 +1,5 @@
 # Lab_3_Properties_of_codes
+Источники:
+Laboratornaya_3_Svoystva_kodov
+Lektsia_2_Svoystva_kodov
+Lektsia_3_Svoystva_kodov_2
