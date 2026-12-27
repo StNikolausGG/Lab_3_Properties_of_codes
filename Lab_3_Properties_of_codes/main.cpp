@@ -23,6 +23,12 @@ void CollectWords(Node* node, string word, vector<string>& codewords);
 void FreeTree(Node* root);
 
 int main() {
+	//Тесты: Последовательность - результаты тестов свойств
+	//0 10 11 - 1 1 1 1
+	//0 10 110 - 1 0 1 1
+	//10 101 001 - 0 0 1 1
+	//0 010 101 - 0 0 0 0
+	//01 10 011 100 - 0 0 1 0
 	cout << "Write path to your file: ";
 	char file_in[256];
 	cin >> file_in;
